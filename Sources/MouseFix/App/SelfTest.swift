@@ -127,6 +127,15 @@ enum SelfTest {
         l = takeLog()
         check("Smooth scroll: one tick → many frames (\(l.count) events)", l.count > 5, Array(l.prefix(5)))
 
+        // 9. Version comparison used by "Check for Updates"
+        let versionCases: [(String, String, Int)] = [
+            ("v1.1.0", "1.0.0", 1), ("1.0.0", "1.0", 0), ("1.0.10", "1.0.9", 1),
+            ("3.1.0-Beta-1", "3.1.0", -1), ("3.1.0", "3.1.0-Beta-1", 1), ("3.1.0-Beta-2", "3.1.0-Beta-1", 1),
+            ("2.2.6", "3.0.8", -1),
+        ]
+        let wrong = versionCases.filter { Updater.compare($0.0, $0.1) != $0.2 }
+        check("Version comparison (\(versionCases.count) cases)", wrong.isEmpty, wrong.map { "\($0.0) vs \($0.1)" })
+
         print(failures == 0 ? "All self-tests passed." : "\(failures) self-test(s) failed.")
         return failures == 0 ? 0 : 1
     }
