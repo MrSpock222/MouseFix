@@ -47,6 +47,16 @@ Nicht belegte Klicks (z. B. ein Einfachklick, wenn nur „Klicken und ziehen“ 
 Willst du eine Taste wieder in einer anderen App (z. B. einem Spiel oder einem Maus-Treiber) nutzen, lösche ihre Zeilen in der Tabelle
 oder schalte „Tasten“ über das Menüleisten-Symbol kurz aus. Dasselbe gilt fürs Scrollen.
 
+## Download
+
+Die fertige App gibt es unter [**Releases**](https://github.com/MrSpock222/MouseFix/releases/latest) (macOS 13 oder neuer):
+
+1. `MouseFix-x.y.z.zip` herunterladen, entpacken und `MouseFix.app` in den Ordner **Programme** ziehen.
+2. Die App ist nicht von Apple notarisiert. Beim ersten Öffnen blockiert macOS sie deshalb. Gehe dann zu
+   **Systemeinstellungen → Datenschutz & Sicherheit** und klicke unten auf **„Trotzdem öffnen“**.
+   Alternativ im Terminal: `xattr -dr com.apple.quarantine /Applications/MouseFix.app`
+3. MouseFix öffnen und unter **Datenschutz & Sicherheit → Bedienungshilfen** erlauben.
+
 ## Bauen & Installieren
 
 Es braucht nur die Xcode Command Line Tools (`xcode-select --install`), kein Xcode.
